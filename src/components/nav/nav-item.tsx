@@ -27,7 +27,7 @@ export function NavItem({
     <Item
       role="listitem"
       variant="outline"
-      className="relative has-[a:focus-visible]:border-ring has-[a:focus-visible]:ring-[3px] has-[a:focus-visible]:ring-ring/50 has-[a:hover]:bg-muted"
+      className="relative rounded-2xl border-white/60 bg-card/70 shadow-sm has-[a:focus-visible]:border-ring has-[a:focus-visible]:ring-[3px] has-[a:focus-visible]:ring-ring/50 has-[a:hover]:bg-card dark:border-white/10"
     >
       <ItemMedia>
         <SiteIcon link={link} />
@@ -49,7 +49,9 @@ export function NavItem({
           )}
         </ItemTitle>
         {link.description && (
-          <ItemDescription>{link.description}</ItemDescription>
+          <ItemDescription className="text-foreground/70">
+            {link.description}
+          </ItemDescription>
         )}
       </ItemContent>
       <ItemActions>

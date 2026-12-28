@@ -7,6 +7,7 @@ import {
   XIcon,
 } from "@phosphor-icons/react"
 
+import { Glass } from "@/components/glass"
 import { SheetContent } from "@/components/nav/sheet-content"
 import { SiteIcon } from "@/components/nav/site-icon"
 import {
@@ -121,39 +122,53 @@ export function SheetDialog({
       <DialogContent
         showCloseButton={false}
         finalFocus={finalFocus}
-        className="flex h-dvh max-w-none flex-col gap-0 overflow-hidden rounded-none p-0 sm:h-[85dvh] sm:max-w-[min(1200px,calc(100%-3rem))] sm:rounded-xl"
+        className="block h-dvh max-w-none rounded-none p-0 sm:h-[85dvh] sm:max-w-[min(1200px,calc(100%-3rem))] sm:rounded-[2rem]"
       >
-        <DialogHeader className="shrink-0 flex-row items-center gap-3 border-b p-4">
-          <SiteIcon link={link} />
-          <div className="min-w-0 flex-1">
-            <DialogTitle className="truncate leading-snug">
-              {link.title} 速查表
-            </DialogTitle>
-            <DialogDescription className="truncate">
-              {link.description}
-            </DialogDescription>
-          </div>
-          {link.url && (
-            <Button
-              variant="outline"
-              nativeButton={false}
+        <DialogHeader className="absolute inset-x-3 top-3 z-10">
+          <Glass className="flex items-center gap-3 p-2.5 pr-3">
+            <SiteIcon link={link} />
+            <div className="min-w-0 flex-1">
+              <DialogTitle className="truncate leading-snug">
+                {link.title} 速查表
+              </DialogTitle>
+              <DialogDescription className="truncate text-foreground/70">
+                {link.description}
+              </DialogDescription>
+            </div>
+            {link.url && (
+              <Button
+                variant="ghost"
+                nativeButton={false}
+                className="rounded-full bg-foreground/8 hover:bg-foreground/14"
+                render={
+                  <a
+                    href={link.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  />
+                }
+              >
+                <ArrowSquareOutIcon data-icon="inline-start" />
+                前往網站
+              </Button>
+            )}
+            <DialogClose
               render={
-                <a href={link.url} target="_blank" rel="noopener noreferrer" />
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  aria-label="關閉"
+                  className="rounded-full bg-foreground/8 hover:bg-foreground/14"
+                />
               }
             >
-              <ArrowSquareOutIcon data-icon="inline-start" />
-              前往網站
-            </Button>
-          )}
-          <DialogClose
-            render={<Button variant="ghost" size="icon" aria-label="關閉" />}
-          >
-            <XIcon />
-          </DialogClose>
+              <XIcon />
+            </DialogClose>
+          </Glass>
         </DialogHeader>
         <div
           key={link.id}
-          className="@container min-h-0 flex-1 overflow-y-auto overscroll-contain p-4 sm:p-6"
+          className="@container h-full scroll-pt-24 overflow-y-auto overscroll-contain rounded-[inherit] px-4 pt-24 pb-6 sm:px-6"
         >
           <SheetBody state={state} onRetry={onRetry} />
         </div>

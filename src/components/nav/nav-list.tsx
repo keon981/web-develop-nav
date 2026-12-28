@@ -44,9 +44,14 @@ export function NavList({ categories }: { categories: NavCategory[] }) {
   return (
     <div className="space-y-8">
       {categories.map((category) => (
-        <section key={category.id} aria-labelledby={category.id}>
+        <section
+          key={category.id}
+          id={category.id}
+          aria-labelledby={`${category.id}-heading`}
+          className="scroll-mt-24"
+        >
           <h2
-            id={category.id}
+            id={`${category.id}-heading`}
             className="mb-3 flex items-center gap-2 font-heading text-lg font-medium"
           >
             <span
@@ -58,7 +63,7 @@ export function NavList({ categories }: { categories: NavCategory[] }) {
             />
             {category.emoji} {category.name}
           </h2>
-          <ItemGroup className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <ItemGroup className="grid grid-cols-1 gap-3 md:grid-cols-2">
             {category.links.map((link) => (
               <NavItem
                 key={link.id}

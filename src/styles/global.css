@@ -133,3 +133,93 @@
     @apply font-sans;
   }
 }
+
+/*
+ * liquid-glass-react 的混色圖層會讓瀏覽器把整組獨立渲染，
+ * backdrop-filter 就讀不到後面的內容，所以改回一般疊加；用不到的壓暗圖層直接隱藏。
+ */
+@layer components {
+  .glass-optics > :is(div, span) {
+    mix-blend-mode: normal !important;
+  }
+
+  /* 右側與下側會取到範圍外的空白而變暗，把取樣層往外延伸，超出的部分由圓角裁掉 */
+  .glass-optics .glass__warp {
+    right: -48px !important;
+    bottom: -48px !important;
+  }
+
+  /* 邊緣高光改回一般疊加後會過亮 */
+  .glass-optics > span {
+    opacity: 0.6 !important;
+  }
+
+  .dark .glass-optics > span {
+    opacity: 0.35 !important;
+  }
+
+  .glass-optics > div[class*="bg-black"] {
+    display: none;
+  }
+
+  /* 預設陰影太重，會被折射進玻璃邊緣變成暗線 */
+  .glass-optics .glass {
+    box-shadow: 0 8px 28px rgb(0 0 0 / 0.1) !important;
+  }
+}
+
+/* 玻璃需要有東西可以透：固定在最底層的漸層桌布 */
+@layer components {
+  .wallpaper {
+    position: fixed;
+    inset: 0;
+    z-index: -10;
+    background:
+      radial-gradient(
+        45rem 38rem at 8% 12%,
+        oklch(0.86 0.11 215),
+        transparent 70%
+      ),
+      radial-gradient(
+        40rem 36rem at 92% 8%,
+        oklch(0.87 0.1 330),
+        transparent 70%
+      ),
+      radial-gradient(
+        48rem 40rem at 78% 88%,
+        oklch(0.88 0.11 85),
+        transparent 70%
+      ),
+      radial-gradient(
+        44rem 40rem at 18% 92%,
+        oklch(0.86 0.1 165),
+        transparent 70%
+      ),
+      oklch(0.95 0.02 240);
+  }
+
+  .dark .wallpaper {
+    background:
+      radial-gradient(
+        45rem 38rem at 8% 12%,
+        oklch(0.42 0.11 225),
+        transparent 70%
+      ),
+      radial-gradient(
+        40rem 36rem at 92% 8%,
+        oklch(0.4 0.13 320),
+        transparent 70%
+      ),
+      radial-gradient(
+        48rem 40rem at 78% 88%,
+        oklch(0.38 0.09 50),
+        transparent 70%
+      ),
+      radial-gradient(
+        44rem 40rem at 18% 92%,
+        oklch(0.38 0.08 170),
+        transparent 70%
+      ),
+      oklch(0.17 0.02 250);
+  }
+}
