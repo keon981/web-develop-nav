@@ -1,7 +1,15 @@
 // vp migrate: merged .oxlintrc.json (99cfc8d79dd969cb039900a8b735af81).
+import { fileURLToPath } from "node:url"
+
 import { defineConfig } from "vite-plus"
 
 export default defineConfig({
+  resolve: {
+    alias: { "@": fileURLToPath(new URL("./src", import.meta.url)) },
+  },
+  test: {
+    include: ["src/**/*.test.{ts,tsx}"],
+  },
   staged: {
     "*": "vp check --fix",
   },
@@ -160,6 +168,8 @@ export default defineConfig({
       "pnpm-lock.yaml",
       "package-lock.json",
       "yarn.lock",
+      // 內容照 Notion API 的原始輸出，格式化會改壞語法
+      "src/mocks/notion/pages/",
     ],
   },
 })
